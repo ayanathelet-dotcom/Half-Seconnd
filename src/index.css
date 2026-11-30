@@ -1,0 +1,88 @@
+@import "tailwindcss";
+@import "@fontsource-variable/playfair-display";
+@import "@fontsource-variable/playfair-display/wght-italic.css";
+@import "@fontsource-variable/hanken-grotesk";
+
+@theme {
+  --font-sans: "Hanken Grotesk Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Playfair Display Variable", Georgia, "Times New Roman", serif;
+
+  --color-paper: #f7f8fb;
+  --color-panel: #ffffff;
+  --color-ink: #0f1218;
+  --color-ink-2: #1c2026;
+  --color-line: #e4e7ee;
+  --color-line-dark: #2d323a;
+  --color-mute: #5f6674;
+  --color-mute-dark: #a3a9b1;
+  --color-chroma: #2a3bff;
+  --color-chroma-deep: #1b2bd6;
+  --color-sky: #dce4ff;
+  --color-lilac: #e9e2ff;
+  --color-butter: #fff0bd;
+  --color-signal: #ffd60a;
+  --color-ok: #138a4b;
+  --color-danger: #c2321f;
+
+  --shadow-card: 0 1px 2px rgb(15 18 24 / 0.04), 0 24px 60px -28px rgb(42 59 255 / 0.22);
+}
+
+@layer base {
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    font-optical-sizing: auto;
+  }
+  ::selection {
+    background: var(--color-sky);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-chroma);
+    outline-offset: 3px;
+  }
+  .on-dark :focus-visible {
+    outline-color: #fff;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Heading style: Playfair, soft and tight */
+@utility display {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.04;
+}
+
+/* Lenis smooth scroll */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Infinite logo marquee */
+@keyframes marquee {
+  to {
+    transform: translateX(-100%);
+  }
+}
+.marquee-track {
+  animation: marquee linear infinite;
+}
