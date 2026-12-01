@@ -1,8 +1,10 @@
 import axios from "axios";
 
-// withCredentials makes the browser send the httpOnly login cookie.
+// Accepts the backend address with or without "/api" at the end
+const apiBase = (import.meta.env.VITE_API_URL || "").trim().replace(/\/+$/, "").replace(/\/api$/i, "");
+
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || "/api",
+  baseURL: `${apiBase}/api`,
   withCredentials: true,
 });
 
